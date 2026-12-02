@@ -9,7 +9,9 @@ import Contact from "./components/home/Contact";
 import { MobileHero, MobileAbout, MobileFeatured, MobileExperience, MobileTestimonials, MobileContact } from "./components/home/Mobile";
 import { setupOpening } from "./animations/opening";
 import { setupCircleReveal } from "./animations/circleReveal";
+import { setupMotion } from "./animations/motion";
 import "./styles/figma-home.css";
+import "./styles/motion.css";
 
 const colors = ["#0D49CD", "#0B3EB1", "#C5D4F8", "#E9B950", "#D96C43"];
 const rings = [[380,"#F4F3EB"],[322,"#082365"],[275,"#A7BBEB"],[235,"#D96C43"],[184.5,"#0D49CD"],[145,"#E9B950"],[101,"#1E2229"]] as const;
@@ -78,17 +80,28 @@ export default function App() {
   const shell = useRef<HTMLDivElement>(null);
   const hasOpened = useRef(false);
   const [notice, setNotice] = useState("");
+
   useLayoutEffect(() => {
     const root = shell.current;
     if (!root) return;
     const resize = () => {
       const width = document.documentElement.clientWidth;
-      root.style.setProperty("--u", (mobile ? Math.min(width, 540) / 390 : width / 1440) + "px");
+      const unit = mobile ? Math.min(width, 540) / 390 : width / 1440;
+      const headerBase = mobile ? 116 : 72;
+      const heroBase = mobile ? 788 : 744;
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      root.style.setProperty("--u", unit + "px");
+      root.style.setProperty("--hero-fit-y", String(Math.max(0.55, Math.min(1.45, (viewportHeight - headerBase * unit) / (heroBase * unit)))));
     };
     resize();
     window.addEventListener("resize", resize, {passive:true});
-    return () => window.removeEventListener("resize", resize);
+    window.visualViewport?.addEventListener("resize", resize, {passive:true});
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
+    };
   }, [mobile]);
+
   useLayoutEffect(() => {
     const root = shell.current;
     if (!root) return;
@@ -97,6 +110,12 @@ export default function App() {
       return;
     }
     return setupOpening(root, mobile, () => { hasOpened.current = true; });
+  }, [mobile]);
+
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    return setupMotion(root, mobile);
   }, [mobile]);
 
   // Keep Home interactions functional without inventing unpublished page URLs or private contact details.
@@ -116,7 +135,7 @@ export default function App() {
     for (const p of root.querySelectorAll<HTMLElement>("p")) {
       const text = p.textContent?.trim().toUpperCase();
       if (!p.parentElement || p.closest(".story-pin")) continue;
-      if (text === "SEE ALL WORK") assign(p.parentElement, () => { 
+      if (text === "SEE ALL WORK") assign(p.parentElement, () => {
         const first = root.querySelector<HTMLElement>(".actual-work [data-node-id='129:1208']") || root.querySelector<HTMLElement>(".actual-work [data-node-id='I135:524;135:486']");
         (first || document.getElementById("work"))?.scrollIntoView({behavior:"smooth",block:"start"});
       });
@@ -130,13 +149,16 @@ export default function App() {
     }
     return () => cleanups.forEach(fn=>fn());
   }, [mobile]);
+
   useLayoutEffect(() => {
     if (!notice) return;
     const t = window.setTimeout(() => setNotice(""), 3500);
     return () => window.clearTimeout(t);
   }, [notice]);
+
   const about = mobile ? <Frame><MobileAbout/></Frame> : <Frame height={1006}><About/></Frame>;
   const work = mobile ? <Frame><MobileFeatured/></Frame> : <Frame height={1718}><Featured/></Frame>;
+
   return <div ref={shell} className={"home-shell " + (mobile ? "is-mobile" : "is-desktop")} id="top">
     <OpeningLoader/>
     <Header notify={setNotice}/>

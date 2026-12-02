@@ -1,0 +1,335 @@
+/* Motion layer for the approved Home design. Layout remains owned by Figma-derived components. */
+.home-shell { --navH: calc(72 * var(--u)); }
+.home-shell.is-mobile { --navH: calc(116 * var(--u)); }
+
+.topbar {
+  height: var(--navH);
+  min-height: var(--navH);
+}
+.topbar > a,
+.topbar > button,
+.topbar > .location {
+  padding: calc(12 * var(--u)) calc(28 * var(--u));
+}
+.brand { font-size: calc(20 * var(--u)); }
+.nav-index { font-size: calc(12 * var(--u)); }
+.nav-name { font-size: calc(20 * var(--u)); }
+.location-copy small { font-size: calc(12 * var(--u)); }
+
+.is-mobile .topbar {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: calc(58 * var(--u)) calc(58 * var(--u));
+}
+.is-mobile .topbar > a,
+.is-mobile .topbar > button {
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  gap: calc(2 * var(--u));
+}
+.is-mobile .brand {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  font-size: calc(18 * var(--u));
+}
+.is-mobile .nav-work { grid-column: 1; grid-row: 2; }
+.is-mobile .nav-gallery { grid-column: 2; grid-row: 2; }
+.is-mobile .nav-contact { grid-column: 3; grid-row: 2; }
+.is-mobile .nav-index { font-size: calc(10 * var(--u)); }
+.is-mobile .nav-name { font-size: calc(16 * var(--u)); }
+.is-mobile .topbar > .location {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1;
+  padding: calc(7 * var(--u)) calc(10 * var(--u));
+}
+.is-mobile .location-copy {
+  display: flex;
+  align-items: flex-end;
+}
+.is-mobile .location-copy .nav-name {
+  font-size: calc(9.5 * var(--u));
+  line-height: 1.1;
+}
+.is-mobile .location-copy small {
+  font-size: calc(8 * var(--u));
+  line-height: 1.1;
+}
+.is-mobile.is-opening:not(.header-landed) .brand { grid-column: 1 / 3; }
+.is-mobile.is-opening:not(.header-landed) .location {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1;
+  padding: 0;
+}
+
+/* Fit the complete Hero composition into the available viewport height. */
+.hero-section > .design-frame {
+  height: calc(100svh - var(--navH)) !important;
+  min-height: 0;
+}
+.hero-section > .design-frame > [data-node-id="95:856"] {
+  scale: 1 var(--hero-fit-y, 1);
+  transform-origin: top left;
+}
+.is-mobile .hero-section > .design-frame > [data-node-id="135:144"] {
+  scale: 1 var(--hero-fit-y, 1);
+  transform-origin: top left;
+}
+
+/* Word-level scroll highlight in the manifesto. */
+.motion-word {
+  display: inline;
+  color: rgba(255,255,255,0.34);
+}
+
+/* Chande-inspired scramble hover, adapted to the cobalt / orange / mustard palette. */
+.topbar .brand,
+.topbar .nav-name,
+[data-node-id="109:567"],
+[data-node-id="109:842"],
+[data-node-id="135:263"],
+[data-node-id="135:405"],
+[data-node-id="109:978"],
+[data-node-id="109:981"],
+[data-node-id="109:984"],
+[data-node-id="109:1029"],
+[data-node-id="109:1027"],
+[data-node-id="109:987"],
+[data-node-id="135:438"],
+[data-node-id="135:441"],
+[data-node-id="135:443"],
+[data-node-id="135:446"],
+[data-node-id="135:448"],
+[data-node-id="135:450"] {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .24s ease, text-decoration-color .24s ease;
+}
+.topbar .nav-work:hover .nav-name,
+.topbar .nav-work:focus-visible .nav-name {
+  color: var(--primary-9);
+  text-decoration-color: currentColor;
+}
+.topbar .nav-gallery:hover .nav-name,
+.topbar .nav-gallery:focus-visible .nav-name {
+  color: var(--navy);
+  text-decoration-color: currentColor;
+}
+.topbar .nav-contact:hover .nav-name,
+.topbar .nav-contact:focus-visible .nav-name {
+  color: var(--primary-4);
+  text-decoration-color: currentColor;
+}
+.topbar .brand:hover,
+.topbar .brand:focus-visible {
+  color: var(--primary-9);
+  text-decoration-color: currentColor;
+}
+
+[data-node-id="109:566"]:hover [data-node-id="109:567"],
+[data-node-id="135:262"]:hover [data-node-id="135:263"] {
+  color: var(--primary-9);
+  text-decoration-color: currentColor;
+}
+[data-node-id="109:841"]:hover [data-node-id="109:842"],
+[data-node-id="135:404"]:hover [data-node-id="135:405"] {
+  color: var(--navy);
+  text-decoration-color: currentColor;
+}
+[data-node-id="109:977"]:hover [data-node-id="109:978"],
+[data-node-id="109:979"]:hover [data-node-id="109:981"],
+[data-node-id="109:982"]:hover [data-node-id="109:984"],
+[data-node-id="109:992"]:hover [data-node-id="109:1029"],
+[data-node-id="109:992"]:hover [data-node-id="109:1027"],
+[data-node-id="109:985"]:hover [data-node-id="109:987"],
+[data-node-id="135:437"]:hover [data-node-id="135:438"],
+[data-node-id="135:440"]:hover [data-node-id="135:441"],
+[data-node-id="135:442"]:hover [data-node-id="135:443"],
+[data-node-id="135:445"]:hover [data-node-id="135:446"],
+[data-node-id="135:447"]:hover [data-node-id="135:448"],
+[data-node-id="135:449"]:hover [data-node-id="135:450"] {
+  color: var(--primary-4);
+  text-decoration-color: currentColor;
+}
+
+[data-node-id="109:566"],
+[data-node-id="109:841"],
+[data-node-id="135:262"],
+[data-node-id="135:404"] {
+  cursor: pointer;
+  transition: filter .28s ease;
+}
+[data-node-id="109:566"]:hover,
+[data-node-id="109:841"]:hover,
+[data-node-id="135:262"]:hover,
+[data-node-id="135:404"]:hover {
+  filter: brightness(1.06);
+}
+[data-node-id="109:568"],
+[data-node-id="135:264"],
+[data-node-id="135:406"] {
+  translate: 0 0;
+  transition: translate .34s cubic-bezier(.2,.7,.2,1);
+}
+[data-node-id="109:566"]:hover [data-node-id="109:568"],
+[data-node-id="135:262"]:hover [data-node-id="135:264"],
+[data-node-id="135:404"]:hover [data-node-id="135:406"] {
+  translate: 4px -4px;
+}
+
+/* Product cards: quiet lift, gentle image scale and no layout shift. */
+[data-node-id="125:1110"],
+[data-node-id="125:1118"],
+[data-node-id="95:1200"],
+[data-node-id="125:1126"],
+[data-node-id="95:1196"],
+[data-node-id="135:524"],
+[data-node-id="135:529"],
+[data-node-id="135:534"],
+[data-node-id="135:539"],
+[data-node-id="135:544"] {
+  translate: 0 0;
+  transition: translate .38s cubic-bezier(.2,.7,.2,1), filter .38s ease;
+  transform-origin: center;
+}
+[data-node-id="125:1111"],
+[data-node-id="125:1119"],
+[data-node-id="95:1201"],
+[data-node-id="125:1127"],
+[data-node-id="95:1197"],
+[data-node-id^="I135:524;135:486"],
+[data-node-id^="I135:529;135:486"],
+[data-node-id^="I135:534;135:486"],
+[data-node-id^="I135:539;135:486"],
+[data-node-id^="I135:544;135:486"] {
+  scale: 1;
+  transition: scale .62s cubic-bezier(.2,.7,.2,1), filter .62s ease;
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-node-id="125:1110"]:hover,
+  [data-node-id="125:1118"]:hover,
+  [data-node-id="95:1200"]:hover,
+  [data-node-id="125:1126"]:hover,
+  [data-node-id="95:1196"]:hover,
+  [data-node-id="135:524"]:hover,
+  [data-node-id="135:529"]:hover,
+  [data-node-id="135:534"]:hover,
+  [data-node-id="135:539"]:hover,
+  [data-node-id="135:544"]:hover {
+    translate: 0 -5px;
+    filter: drop-shadow(0 9px 12px rgba(8,26,66,.14));
+    z-index: 3;
+  }
+  [data-node-id="125:1110"]:hover [data-node-id="125:1111"],
+  [data-node-id="125:1118"]:hover [data-node-id="125:1119"],
+  [data-node-id="95:1200"]:hover [data-node-id="95:1201"],
+  [data-node-id="125:1126"]:hover [data-node-id="125:1127"],
+  [data-node-id="95:1196"]:hover [data-node-id="95:1197"],
+  [data-node-id="135:524"]:hover [data-node-id^="I135:524;135:486"],
+  [data-node-id="135:529"]:hover [data-node-id^="I135:529;135:486"],
+  [data-node-id="135:534"]:hover [data-node-id^="I135:534;135:486"],
+  [data-node-id="135:539"]:hover [data-node-id^="I135:539;135:486"],
+  [data-node-id="135:544"]:hover [data-node-id^="I135:544;135:486"] {
+    scale: 1.035;
+    filter: saturate(1.05);
+  }
+}
+@media (hover: none) {
+  [data-node-id="125:1110"]:active,
+  [data-node-id="125:1118"]:active,
+  [data-node-id="95:1200"]:active,
+  [data-node-id="125:1126"]:active,
+  [data-node-id="95:1196"]:active,
+  [data-node-id="135:524"]:active,
+  [data-node-id="135:529"]:active,
+  [data-node-id="135:534"]:active,
+  [data-node-id="135:539"]:active,
+  [data-node-id="135:544"]:active {
+    translate: 0 -2px;
+  }
+}
+
+/* Ambient motion: flowers drift horizontally; capsules and mixed motifs move more subtly. */
+@keyframes hero-wheel-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes flower-field-drift {
+  0%, 100% { translate: -16px 0; }
+  50% { translate: 16px 0; }
+}
+@keyframes rotated-ribbon-drift {
+  0%, 100% { translate: 0 -12px; }
+  50% { translate: 0 12px; }
+}
+@keyframes mobile-ribbon-drift {
+  0%, 100% { translate: -8px 0; }
+  50% { translate: 8px 0; }
+}
+@keyframes gentle-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+.is-ambient-wheel {
+  transform-origin: center center;
+  animation: hero-wheel-spin var(--wheel-duration, 34s) linear infinite;
+  animation-delay: var(--wheel-delay, 0s);
+}
+.home-shell.is-opening .is-ambient-wheel { animation-play-state: paused; }
+
+[data-node-id="95:995"].is-ambient-active,
+[data-node-id="95:1211"].is-ambient-active,
+[data-node-id="109:929"].is-ambient-active {
+  animation: rotated-ribbon-drift 28s ease-in-out infinite;
+  will-change: translate;
+}
+[data-node-id="199:1580"].is-ambient-active,
+[data-node-id="199:1583"].is-ambient-active,
+[data-node-id="199:1586"].is-ambient-active,
+[data-node-id="199:1589"].is-ambient-active {
+  animation: flower-field-drift 34s ease-in-out infinite;
+  will-change: translate;
+}
+[data-node-id="135:216"].is-ambient-active,
+[data-node-id="144:286"].is-ambient-active,
+[data-node-id="135:393"].is-ambient-active {
+  animation: mobile-ribbon-drift 24s ease-in-out infinite;
+  will-change: translate;
+}
+.is-ambient-float.is-ambient-active {
+  animation: gentle-float 6.8s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: translate;
+}
+
+/* Scroll reveals use transform and opacity only; the layout remains stable. */
+@media (prefers-reduced-motion: reduce) {
+  .is-ambient-wheel,
+  [data-node-id="95:995"].is-ambient-active,
+  [data-node-id="95:1211"].is-ambient-active,
+  [data-node-id="109:929"].is-ambient-active,
+  [data-node-id="199:1580"].is-ambient-active,
+  [data-node-id="199:1583"].is-ambient-active,
+  [data-node-id="199:1586"].is-ambient-active,
+  [data-node-id="199:1589"].is-ambient-active,
+  [data-node-id="135:216"].is-ambient-active,
+  [data-node-id="144:286"].is-ambient-active,
+  [data-node-id="135:393"].is-ambient-active,
+  .is-ambient-float.is-ambient-active {
+    animation: none !important;
+    translate: none !important;
+  }
+  .topbar *,
+  [data-node-id="109:566"],
+  [data-node-id="109:841"],
+  [data-node-id="135:262"],
+  [data-node-id="135:404"],
+  [data-node-id="125:1110"],
+  [data-node-id="125:1118"],
+  [data-node-id="95:1200"],
+  [data-node-id="125:1126"],
+  [data-node-id="95:1196"] {
+    transition-duration: .01ms !important;
+  }
+}
