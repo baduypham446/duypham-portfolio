@@ -22,7 +22,7 @@ export function setupMotion(root:HTMLElement,mobile:boolean,notify:(message:stri
  });
  const outside=(event:PointerEvent)=>{if(event.pointerType==="touch"&&!cards.some(card=>card.contains(event.target as Node)))cards.forEach(card=>{card.classList.remove("is-touch-active");if(card.contains(document.activeElement)&&document.activeElement instanceof HTMLElement)document.activeElement.blur();});};
  document.addEventListener("pointerdown",outside);cleanups.push(()=>document.removeEventListener("pointerdown",outside));
- // V4.2: experience, testimonials and contact use the same slower editorial entrance.
+ // V4.2.1: start just before entry, with a short stagger for readable mid-viewport content.
  const groups=mobile?[
   ["135:283","135:549","135:565","135:581","135:597","135:287","135:311"],
   ["135:354","135:357","135:358","135:359","135:613","135:631","135:649","135:667","135:685"],
@@ -40,13 +40,13 @@ export function setupMotion(root:HTMLElement,mobile:boolean,notify:(message:stri
     entry.target.classList.add("editorial-enter");
     observer.unobserve(entry.target);
    }
-  },{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+  },{threshold:.01,rootMargin:"0px 0px 8% 0px"});
   for(const ids of groups){
    const candidates=ids.map(id=>q(root,id)).filter((el):el is HTMLElement=>!!el);
    // Never animate a child twice when its wrapper already reveals.
    const targets=candidates.filter(el=>!candidates.some(parent=>parent!==el&&parent.contains(el)));
    targets.forEach((el,i)=>{
-    el.style.setProperty("--enter-delay",Math.min(i*150,600)+"ms");
+    el.style.setProperty("--enter-delay",Math.min(i*80,160)+"ms");
     if(el.getBoundingClientRect().top>=window.innerHeight*.95){
      el.classList.add("editorial-pending");
      observer.observe(el);
