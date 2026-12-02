@@ -11,6 +11,7 @@ import { setupOpening } from "./animations/opening";
 import { setupCircleReveal } from "./animations/circleReveal";
 import "./styles/figma-home.css";
 import "./styles/motion.css";
+import { setupMotion } from "./animations/motion";
 
 const colors = ["#0D49CD", "#0B3EB1", "#C5D4F8", "#E9B950", "#D96C43"];
 const rings = [[380,"#F4F3EB"],[322,"#082365"],[275,"#A7BBEB"],[235,"#D96C43"],[184.5,"#0D49CD"],[145,"#E9B950"],[101,"#1E2229"]] as const;
@@ -104,6 +105,12 @@ export default function App() {
     return setupOpening(root, mobile, () => { hasOpened.current = true; });
   }, [mobile]);
 
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    return setupMotion(root, mobile, setNotice);
+  }, [mobile]);
+
   // Keep Home interactions functional without inventing unpublished page URLs or private contact details.
   useLayoutEffect(() => {
     const root = shell.current;
@@ -121,7 +128,7 @@ export default function App() {
     for (const p of root.querySelectorAll<HTMLElement>("p")) {
       const text = p.textContent?.trim().toUpperCase();
       if (!p.parentElement || p.closest(".story-pin")) continue;
-      if (text === "SEE ALL WORK") assign(p.parentElement, () => {
+      if (text === "SEE ALL WORK") assign(p.closest<HTMLElement>('[data-node-id="109:566"],[data-node-id="135:262"]') || p.parentElement, () => {
         const first = root.querySelector<HTMLElement>(".actual-work [data-node-id='129:1208']") || root.querySelector<HTMLElement>(".actual-work [data-node-id='I135:524;135:486']");
         (first || document.getElementById("work"))?.scrollIntoView({behavior:"smooth",block:"start"});
       });

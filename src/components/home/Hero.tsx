@@ -101,6 +101,7 @@ export default function Component00Hero() {
           </div>
         </div>
       </div>
+      <img className="hero-quarter-circle" data-node-id="36:154" src={import.meta.env.BASE_URL + "assets/hero-quarter-circle.svg"} alt="" aria-hidden="true" />
       <div className="fg25 fg6 fg0 fg1 fg2 fg82 fg3 fg33 fg83 fg84" data-node-id="95:900">
         <div className="fg0 fg1 fg2 fg85 fg3 fg4 fg29" data-node-id="95:901">
           <div className="fg0 fg1 fg2 fg86 fg3 fg4 fg29 fg87" data-node-id="95:902">

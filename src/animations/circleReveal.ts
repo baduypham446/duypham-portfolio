@@ -21,12 +21,27 @@ export function setupCircleReveal(story:HTMLElement){
   const content=story.querySelector<HTMLElement>(".work-reveal-content")!;
   let frame=0;
   function render(){
-    frame=0;if(reduced.matches)return;
+    frame=0;if(reduced.matches){pin.classList.remove("is-active");return;}
     const w=pin.clientWidth,h=pin.clientHeight,travel=Math.max(1,spacer.offsetHeight);
     if(!w||!h)return;
     const navH=story.closest(".home-shell")?.querySelector<HTMLElement>(".topbar")?.offsetHeight || 0;
     const start=story.getBoundingClientRect().top+window.scrollY+base.offsetHeight-h-navH;
-    const p=clamp((window.scrollY-start)/travel),outer=radiusAt(p,Math.hypot(w,h)),inner=outer*101/380;
+    const highlightTravel=h*.55;
+    const circleTravel=Math.max(1,travel-highlightTravel);
+    const circleStart=start+highlightTravel;
+    const highlightStart=story.getBoundingClientRect().top+window.scrollY-navH;
+    const tp=clamp((window.scrollY-highlightStart)/Math.max(1,circleStart-highlightStart));
+    const stops=[[0,35.6],[1/3,63.2],[2/3,96.8],[1,100]];
+    const k=Math.min(2,Math.floor(tp*3));
+    const [t0,v0]=stops[k],[t1,v1]=stops[k+1];
+    const fade=v0+(v1-v0)*clamp((tp-t0)/(t1-t0));
+    const dim=.1+.9*smooth((tp-2/3)/(1/3));
+    for(const text of story.querySelectorAll<HTMLElement>('[data-node-id="95:979"],[data-node-id="135:189"]')){
+      text.style.setProperty("--manifesto-fade",fade+"%");
+      text.style.setProperty("--manifesto-dim",String(dim));
+    }
+    const p=clamp((window.scrollY-circleStart)/circleTravel),outer=radiusAt(p,Math.hypot(w,h)),inner=outer*101/380;
+    pin.classList.toggle("is-active",window.scrollY>=start-1 && p<1);
     const exit=smooth((p-.02)/.33),enter=smooth((p-.60)/.40);
     rings.setAttribute("viewBox","0 0 "+w+" "+h);
     group.setAttribute("transform","translate(0 "+h+") scale("+outer/380+")");

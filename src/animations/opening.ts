@@ -16,7 +16,7 @@ export function setupOpening(root: HTMLElement, mobile: boolean, complete: () =>
   const byId = (id: string) => hero.querySelector<HTMLElement>('[data-node-id="' + id + '"]');
   const textIds = mobile ? ["135:147","135:148","135:156","135:157"] : ["95:903","95:904","95:905","95:906"];
   const texts = textIds.map((id, i) => ({ el:byId(id)?.querySelector<HTMLElement>(".opening-text-inner"), delay:[0,.11,.14,.20][i] }));
-  const photos = (mobile ? ["135:158"] : ["95:859","95:860"]).map(byId).filter((x):x is HTMLElement => !!x);
+  const photos = (mobile ? ["135:158"] : ["95:859","95:860","36:154"]).map(byId).filter((x):x is HTMLElement => !!x);
   const rail = byId(mobile ? "129:1482" : "95:862");
   const signature = (mobile ? ["135:149"] : ["146:334","146:341","146:346","146:351"]).map(byId).filter((x):x is HTMLElement => !!x);
   const heroBands = (mobile ? ["135:182","135:183","135:184","135:185","135:186"] : ["95:880","95:883","95:884","95:882","95:881"]).map(byId).filter((x):x is HTMLElement => !!x);
