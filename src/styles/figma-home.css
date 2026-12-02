@@ -1,0 +1,418 @@
+/* Figma layout utilities, converted to CSS with a responsive unit --u. */
+.fg0{align-content:stretch}
+.fg1{display:flex}
+.fg2{flex-direction:column}
+.fg3{align-items:flex-start}
+.fg4{position:relative}
+.fg5{width:100%;height:100%}
+.fg6{position:absolute}
+.fg7{background-color:var(--warm-paper,#f4f3eb)}
+.fg8{height:calc(664 * var(--u))}
+.fg9{left:0}
+.fg10{top:0}
+.fg11{width:calc(941 * var(--u))}
+.fg12{height:calc(600 * var(--u))}
+.fg13{width:calc(591 * var(--u))}
+.fg14{left:calc(66.67% - calc(19 * var(--u)))}
+.fg15{width:calc(499 * var(--u))}
+.fg16{inset:0}
+.fg17{max-width:none}
+.fg18{object-fit:cover}
+.fg19{pointer-events:none}
+.fg20{background-color:var(--900,#081a42)}
+.fg21{justify-content:flex-end}
+.fg22{padding-left:calc(32 * var(--u));padding-right:calc(32 * var(--u))}
+.fg23{padding-top:calc(20 * var(--u));padding-bottom:calc(20 * var(--u))}
+.fg24{top:calc(586 * var(--u))}
+.fg25{overflow-wrap:break-word;word-break:normal}
+.fg26{font-family:var(--font)}
+.fg27{font-weight:500}
+.fg28{line-height:0}
+.fg29{flex-shrink:0}
+.fg30{font-size:calc(16 * var(--u))}
+.fg31{color:var(--neutral-white,white)}
+.fg32{white-space:nowrap}
+.fg33{line-height:1.2}
+.fg34{margin-bottom:0}
+.fg35{white-space:pre}
+.fg36{background-color:var(--primary-4,#0d49cd)}
+.fg37{justify-content:space-between}
+.fg38{left:calc(58.33% + calc(9 * var(--u)))}
+.fg39{padding:calc(8 * var(--u))}
+.fg40{grid-template-columns:max-content}
+.fg41{grid-template-rows:max-content}
+.fg42{display:inline-grid}
+.fg43{place-items:start}
+.fg44{grid-column:1}
+.fg45{margin-left:0}
+.fg46{margin-top:0}
+.fg47{grid-row:1}
+.fg48{width:calc(76 * var(--u));height:calc(76 * var(--u))}
+.fg49{display:block}
+.fg50{display:contents}
+.fg51{top:calc(664 * var(--u))}
+.fg52{height:calc(16 * var(--u))}
+.fg53{width:calc(1440 * var(--u))}
+.fg54{background-color:var(--primary-5,#d96c43)}
+.fg55{top:calc(728 * var(--u))}
+.fg56{background-color:var(--primary-9,#e9b950)}
+.fg57{top:calc(712 * var(--u))}
+.fg58{background-color:var(--primary-7,#0b3eb1)}
+.fg59{top:calc(680 * var(--u))}
+.fg60{background-color:var(--primary-8,#c5d4f8)}
+.fg61{top:calc(696 * var(--u))}
+.fg62{height:calc(73.666 * var(--u))}
+.fg63{left:calc(33.33% + calc(75 * var(--u)))}
+.fg64{overflow:clip}
+.fg65{top:calc(590 * var(--u))}
+.fg66{width:calc(294 * var(--u))}
+.fg67{left:calc(0.22 * var(--u))}
+.fg68{width:calc(73.447 * var(--u));height:calc(73.447 * var(--u))}
+.fg69{left:calc(8.52 * var(--u))}
+.fg70{width:calc(56.411 * var(--u));height:calc(56.411 * var(--u))}
+.fg71{top:calc(8.52 * var(--u))}
+.fg72{inset:15.25% 16.18%}
+.fg73{left:calc(73.67 * var(--u))}
+.fg74{inset:14.54% 13.56%}
+.fg75{left:calc(147.11 * var(--u))}
+.fg76{inset:14.83% 14.65% 14.83% 14.64%}
+.fg77{height:calc(73.447 * var(--u))}
+.fg78{left:calc(220.56 * var(--u))}
+.fg79{width:calc(73.44 * var(--u))}
+.fg80{left:calc(8.51 * var(--u))}
+.fg81{inset:14.89% 14.07%}
+.fg82{gap:calc(58 * var(--u))}
+.fg83{left:calc(32 * var(--u))}
+.fg84{top:calc(97 * var(--u))}
+.fg85{gap:calc(120 * var(--u))}
+.fg86{gap:calc(4 * var(--u))}
+.fg87{width:100%}
+.fg88{font-family:var(--font)}
+.fg89{font-weight:800}
+.fg90{font-size:calc(96 * var(--u))}
+.fg91{color:var(--neutral-grey-800,#1e2229)}
+.fg92{min-width:100%}
+.fg93{font-size:calc(24 * var(--u))}
+.fg94{color:var(--primary-5,#d96c43)}
+.fg95{width:min-content}
+.fg96{font-family:var(--font)}
+.fg97{font-weight:700}
+.fg98{font-size:calc(72 * var(--u))}
+.fg99{color:var(--primary-4,#0d49cd)}
+.fg100{width:calc(443 * var(--u))}
+.fg101{background-color:var(--600,#0b3eb1)}
+.fg102{padding-top:calc(80 * var(--u))}
+.fg103{justify-content:center}
+.fg104{padding-bottom:calc(40 * var(--u))}
+.fg105{height:calc(545 * var(--u))}
+.fg106{margin-bottom:calc(-192 * var(--u))}
+.fg107{gap:calc(40 * var(--u))}
+.fg108{transform-style:preserve-3d}
+.fg109{font-family:var(--font)}
+.fg110{font-weight:600}
+.fg111{font-size:0}
+.fg112{text-shadow:0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,0.25)}
+.fg113{width:calc(1377 * var(--u))}
+.fg114{line-height:1.1}
+.fg115{border-width:calc(6 * var(--u))}
+.fg116{border-color:var(--primary-7,#0b3eb1)}
+.fg117{border-style:solid}
+.fg118{align-items:center}
+.fg119{border-radius:calc(1000 * var(--u))}
+.fg120{gap:calc(5 * var(--u))}
+.fg121{height:calc(49 * var(--u))}
+.fg122{width:calc(46 * var(--u))}
+.fg123{width:calc(50.361 * var(--u))}
+.fg124{flex:none}
+.fg125{rotate:180deg}
+.fg126{height:calc(100 * var(--u))}
+.fg127{rotate:90deg}
+.fg128{height:calc(1440 * var(--u))}
+.fg129{width:calc(100 * var(--u))}
+.fg130{background-color:var(--neutral-grey-800,#1e2229)}
+.fg131{gap:calc(80 * var(--u))}
+.fg132{width:calc(1376 * var(--u))}
+.fg133{gap:calc(24 * var(--u))}
+.fg134{width:calc(676 * var(--u))}
+.fg135{width:calc(445 * var(--u))}
+.fg136{font-size:calc(40 * var(--u))}
+.fg137{font-family:var(--font)}
+.fg138{font-weight:400}
+.fg139{line-height:1.4}
+.fg140{color:var(--primary-1,#dce6fa)}
+.fg141{padding-left:calc(16 * var(--u));padding-right:calc(16 * var(--u))}
+.fg142{padding-top:calc(10 * var(--u));padding-bottom:calc(10 * var(--u))}
+.fg143{width:calc(290 * var(--u))}
+.fg144{flex:1 0 0}
+.fg145{line-height:1.25}
+.fg146{min-width:var(--u)}
+.fg147{font-size:calc(18 * var(--u))}
+.fg148{width:calc(28 * var(--u));height:calc(28 * var(--u))}
+.fg149{width:calc(326 * var(--u))}
+.fg150{height:calc(208 * var(--u))}
+.fg151{height:calc(44 * var(--u))}
+.fg152{white-space:pre-wrap}
+.fg153{width:calc(793 * var(--u))}
+.fg154{height:calc(395 * var(--u))}
+.fg155{height:calc(97 * var(--u))}
+.fg156{gap:calc(8 * var(--u))}
+.fg157{gap:calc(12 * var(--u))}
+.fg158{width:calc(6 * var(--u));height:calc(6 * var(--u))}
+.fg159{text-align:right}
+.fg160{width:calc(60 * var(--u))}
+.fg161{width:calc(559 * var(--u))}
+.fg162{margin-top:calc(64 * var(--u))}
+.fg163{margin-top:calc(48 * var(--u))}
+.fg164{margin-top:calc(16 * var(--u))}
+.fg165{margin-top:calc(32 * var(--u))}
+.fg166{height:calc(72 * var(--u))}
+.fg167{background-color:var(--neutral-grey-700,#374151)}
+.fg168{height:calc(140 * var(--u))}
+.fg169{width:calc(56 * var(--u))}
+.fg170{rotate:-90deg}
+.fg171{height:calc(56 * var(--u))}
+.fg172{border-radius:calc(100 * var(--u))}
+.fg173{width:calc(140 * var(--u))}
+.fg174{height:calc(1566 * var(--u))}
+.fg175{background-color:var(--neutral-white,white)}
+.fg176{height:calc(138 * var(--u))}
+.fg177{left:calc(116 * var(--u))}
+.fg178{opacity:0.16}
+.fg179{width:var(--u)}
+.fg180{gap:calc(18 * var(--u))}
+.fg181{left:calc(140 * var(--u))}
+.fg182{width:calc(886 * var(--u))}
+.fg183{width:calc(488 * var(--u))}
+.fg184{color:var(--primary-8,#c5d4f8)}
+.fg185{letter-spacing:calc(0.32 * var(--u))}
+.fg186{line-height:1}
+.fg187{font-size:calc(42 * var(--u))}
+.fg188{color:var(--neutral-grey-100,#f3f4f6)}
+.fg189{height:100%}
+.fg190{opacity:0.22}
+.fg191{width:calc(245 * var(--u))}
+.fg192{font-size:calc(28 * var(--u))}
+.fg193{gap:calc(10 * var(--u))}
+.fg194{padding-top:calc(80 * var(--u));padding-bottom:calc(80 * var(--u))}
+.fg195{width:calc(1026 * var(--u))}
+.fg196{width:calc(116 * var(--u))}
+.fg197{left:calc(26 * var(--u))}
+.fg198{width:calc(64 * var(--u));height:calc(64 * var(--u))}
+.fg199{top:calc(37 * var(--u))}
+.fg200{left:calc(12 * var(--u))}
+.fg201{font-size:calc(14 * var(--u))}
+.fg202{top:calc(9 * var(--u))}
+.fg203{width:calc(90 * var(--u))}
+.fg204{inset:15.27%}
+.fg205{inset:15.02% 23.04%}
+.fg206{background-color:var(--primary-2,#a7bbeb)}
+.fg207{inset:15.02% 15.99%}
+.fg208{height:calc(328 * var(--u))}
+.fg209{width:calc(157 * var(--u));height:calc(157 * var(--u))}
+.fg210{left:calc(18 * var(--u))}
+.fg211{width:calc(120 * var(--u));height:calc(120 * var(--u))}
+.fg212{top:calc(18 * var(--u))}
+.fg213{left:calc(169 * var(--u))}
+.fg214{top:calc(169 * var(--u))}
+.fg215{inset:22.73% 14.39%}
+.fg216{font-size:calc(20 * var(--u))}
+.fg217{height:calc(404 * var(--u))}
+.fg218{left:calc(91.67% + calc(40 * var(--u)))}
+.fg219{top:calc(699 * var(--u))}
+.fg220{width:calc(80 * var(--u))}
+.fg221{width:calc(16 * var(--u))}
+.fg222{width:calc(404 * var(--u))}
+.fg223{left:calc(100% - calc(16 * var(--u)))}
+.fg224{left:calc(100% - calc(32 * var(--u)))}
+.fg225{left:calc(91.67% + calc(56 * var(--u)))}
+.fg226{left:calc(91.67% + calc(72 * var(--u)))}
+.fg227{height:calc(92 * var(--u))}
+.fg228{height:calc(1091 * var(--u))}
+.fg229{background-color:var(--primary-1,#dce6fa)}
+.fg230{height:calc(356 * var(--u))}
+.fg231{width:calc(442.67 * var(--u))}
+.fg232{scale:1 -1}
+.fg233{height:calc(52 * var(--u))}
+.fg234{top:calc(304 * var(--u))}
+.fg235{left:calc(14 * var(--u))}
+.fg236{top:calc(16 * var(--u))}
+.fg237{width:calc(414.67 * var(--u))}
+.fg238{height:calc(111 * var(--u))}
+.fg239{width:calc(110.67 * var(--u));height:calc(110.67 * var(--u))}
+.fg240{left:calc(15.34 * var(--u))}
+.fg241{width:calc(80 * var(--u));height:calc(80 * var(--u))}
+.fg242{top:calc(15.34 * var(--u))}
+.fg243{left:calc(110.67 * var(--u))}
+.fg244{inset:14.83% 14.65%}
+.fg245{left:calc(221.34 * var(--u))}
+.fg246{height:calc(110.67 * var(--u))}
+.fg247{left:calc(332.01 * var(--u))}
+.fg248{width:calc(110.66 * var(--u))}
+.fg249{left:calc(15.33 * var(--u))}
+.fg250{height:calc(295 * var(--u))}
+.fg251{height:calc(5 * var(--u))}
+.fg252{left:calc(363 * var(--u))}
+.fg253{top:calc(5 * var(--u))}
+.fg254{left:calc(11 * var(--u))}
+.fg255{width:calc(58 * var(--u));height:calc(58 * var(--u))}
+.fg256{top:calc(11 * var(--u))}
+.fg257{gap:calc(16 * var(--u))}
+.fg258{min-height:var(--u)}
+.fg259{padding:calc(24 * var(--u))}
+.fg260{letter-spacing:calc(0.28 * var(--u))}
+.fg261{height:calc(15.808 * var(--u))}
+.fg262{width:calc(25.664 * var(--u))}
+.fg263{line-height:1.27}
+.fg264{color:var(--neutral-grey-700,#374151)}
+.fg265{padding-left:calc(24 * var(--u));padding-right:calc(24 * var(--u))}
+.fg266{padding-top:calc(12 * var(--u));padding-bottom:calc(12 * var(--u))}
+.fg267{width:calc(44 * var(--u));height:calc(44 * var(--u))}
+.fg268{gap:calc(3 * var(--u))}
+.fg269{height:calc(45 * var(--u))}
+.fg270{width:calc(338 * var(--u))}
+.fg271{height:calc(24 * var(--u))}
+.fg272{height:calc(18 * var(--u))}
+.fg273{right:0}
+.fg274{left:calc(830 * var(--u))}
+.fg275{inset:15.27% 15.27% 15.28% 15.27%}
+.fg276{align-self:stretch}
+.fg277{width:calc(442.34 * var(--u))}
+.fg278{padding:calc(16 * var(--u))}
+.fg279{width:calc(310 * var(--u))}
+.fg280{background-color:var(--primary-6,#f4f3eb)}
+.fg281{width:calc(735 * var(--u))}
+.fg282{gap:calc(32 * var(--u))}
+.fg283{height:calc(62 * var(--u))}
+.fg284{color:var(--neutral-grey-600,#4b5563)}
+.fg285{width:calc(395 * var(--u))}
+.fg286{width:calc(394.67 * var(--u))}
+.fg287{left:calc(0.33 * var(--u))}
+.fg288{left:calc(12.84 * var(--u))}
+.fg289{width:calc(85 * var(--u));height:calc(85 * var(--u))}
+.fg290{top:calc(12.84 * var(--u))}
+.fg291{left:calc(111 * var(--u))}
+.fg292{left:calc(221.67 * var(--u))}
+.fg293{left:calc(332.34 * var(--u))}
+.fg294{left:calc(12.83 * var(--u))}
+.fg295{background-color:var(--mustard,#e9b950)}
+.fg296{width:calc(384 * var(--u))}
+.fg297{width:calc(288 * var(--u))}
+.fg298{width:calc(8 * var(--u));height:calc(8 * var(--u))}
+.fg299{height:calc(96 * var(--u))}
+.fg300{width:calc(96 * var(--u));height:calc(96 * var(--u))}
+.fg301{left:calc(10 * var(--u))}
+.fg302{top:calc(10 * var(--u))}
+.fg303{left:calc(96 * var(--u))}
+.fg304{left:calc(192 * var(--u))}
+.fg305{left:calc(288 * var(--u))}
+.fg306{left:calc(384 * var(--u))}
+.fg307{left:calc(480 * var(--u))}
+.fg308{left:calc(576 * var(--u))}
+.fg309{left:calc(672 * var(--u))}
+.fg310{left:calc(768 * var(--u))}
+.fg311{left:calc(864 * var(--u))}
+.fg312{left:calc(960 * var(--u))}
+.fg313{left:calc(1056 * var(--u))}
+.fg314{left:calc(1152 * var(--u))}
+.fg315{left:calc(1248 * var(--u))}
+.fg316{left:calc(1344 * var(--u))}
+.fg317{width:calc(390 * var(--u))}
+.fg318{height:calc(70 * var(--u))}
+.fg319{line-height:1.15}
+.fg320{text-transform:uppercase}
+.fg321{width:calc(186 * var(--u))}
+.fg322{height:calc(68 * var(--u))}
+.fg323{width:calc(130 * var(--u))}
+.fg324{font-size:calc(12 * var(--u))}
+.fg325{width:calc(98 * var(--u))}
+.fg326{font-size:calc(19 * var(--u))}
+.fg327{padding-top:calc(40 * var(--u));padding-bottom:calc(40 * var(--u))}
+.fg328{width:calc(358 * var(--u))}
+.fg329{width:calc(278 * var(--u))}
+.fg330{line-height:0.98}
+.fg331{font-size:calc(46 * var(--u))}
+.fg332{line-height:1.05}
+.fg333{height:calc(384 * var(--u))}
+.fg334{translate:0 -50%}
+.fg335{height:calc(80 * var(--u))}
+.fg336{right:77.65%}
+.fg337{top:calc(50% + calc(117 * var(--u)))}
+.fg338{height:100cqw}
+.fg339{width:100cqh}
+.fg340{height:calc(410 * var(--u))}
+.fg341{margin-bottom:calc(-64 * var(--u))}
+.fg342{line-height:1.08}
+.fg343{font-size:calc(33 * var(--u))}
+.fg344{border-width:calc(3.117 * var(--u))}
+.fg345{height:calc(40 * var(--u))}
+.fg346{padding:calc(4.156 * var(--u))}
+.fg347{border-radius:calc(519.481 * var(--u))}
+.fg348{width:calc(151.212 * var(--u))}
+.fg349{gap:calc(2.597 * var(--u))}
+.fg350{height:calc(25.714 * var(--u))}
+.fg351{width:calc(23.896 * var(--u))}
+.fg352{height:calc(25.455 * var(--u))}
+.fg353{width:calc(26.162 * var(--u))}
+.fg354{height:calc(61 * var(--u))}
+.fg355{font-size:calc(44 * var(--u))}
+.fg356{width:calc(302 * var(--u))}
+.fg357{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+.fg358{height:calc(230 * var(--u))}
+.fg359{font-size:calc(22 * var(--u))}
+.fg360{height:calc(2034 * var(--u))}
+.fg361{padding-left:calc(12 * var(--u));padding-right:calc(12 * var(--u))}
+.fg362{padding-top:calc(6 * var(--u));padding-bottom:calc(6 * var(--u))}
+.fg363{height:calc(30 * var(--u))}
+.fg364{border-radius:calc(20 * var(--u))}
+.fg365{width:calc(70 * var(--u))}
+.fg366{font-size:calc(23 * var(--u))}
+.fg367{height:calc(151 * var(--u))}
+.fg368{width:calc(72 * var(--u))}
+.fg369{text-align:center}
+.fg370{width:calc(40 * var(--u))}
+.fg371{width:calc(40 * var(--u));height:calc(40 * var(--u))}
+.fg372{width:calc(286 * var(--u))}
+.fg373{font-size:calc(29 * var(--u))}
+.fg374{width:calc(254 * var(--u))}
+.fg375{height:var(--u)}
+.fg376{font-size:calc(21 * var(--u))}
+.fg377{font-size:calc(13 * var(--u))}
+.fg378{width:calc(142 * var(--u))}
+.fg379{width:calc(112 * var(--u))}
+.fg380{width:calc(89.5 * var(--u));height:calc(89.5 * var(--u))}
+.fg381{inset:15.27% 15.28% 15.28% 15.27%}
+.fg382{line-height:1.3}
+.fg383{height:calc(1064 * var(--u))}
+.fg384{width:calc(49.262 * var(--u))}
+.fg385{width:calc(50 * var(--u))}
+.fg386{line-height:1.35}
+.fg387{height:calc(284 * var(--u))}
+.fg388{background-color:white}
+.fg389{height:calc(249 * var(--u))}
+.fg390{width:calc(258 * var(--u))}
+.fg391{left:calc(290 * var(--u))}
+.fg392{width:calc(52 * var(--u));height:calc(52 * var(--u))}
+.fg393{top:calc(-16 * var(--u))}
+.fg394{height:calc(11.856 * var(--u))}
+.fg395{width:calc(19.248 * var(--u))}
+.fg396{width:calc(266 * var(--u))}
+.fg397{height:calc(253.856 * var(--u))}
+.fg398{height:calc(231.856 * var(--u))}
+.fg399{width:calc(270 * var(--u))}
+.fg400{left:calc(322 * var(--u))}
+.fg401{top:calc(955.5 * var(--u))}
+.fg402{left:calc(7.15 * var(--u))}
+.fg403{width:calc(37.7 * var(--u));height:calc(37.7 * var(--u))}
+.fg404{top:calc(7.15 * var(--u))}
+.fg405{left:calc(321 * var(--u))}
+.fg406{top:calc(1721.5 * var(--u))}
+.fg407{top:calc(1473.5 * var(--u))}
+.fg408{inset:15.28% 15.27% 15.27% 15.28%}
+.fg409{top:calc(1225.5 * var(--u))}
+.fg410{height:calc(42 * var(--u))}
+.fg411{inset:15.28% 15.28% 15.27% 15.27%}
+.fg412{font-size:calc(17 * var(--u))}
+.fg413{width:calc(195 * var(--u))}
+.fg414{width:calc(163 * var(--u))}
+.fg415{width:calc(65 * var(--u));height:calc(65 * var(--u))}
+.fg416{inset:15.28% 15.27% 15.27% 15.27%}

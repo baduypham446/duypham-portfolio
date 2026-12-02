@@ -1,95 +1,154 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import Hero from "./components/home/Hero";
+import About from "./components/home/About";
+import Featured from "./components/home/Featured";
+import Experience from "./components/home/Experience";
+import Testimonials from "./components/home/Testimonials";
+import Contact from "./components/home/Contact";
+import { MobileHero, MobileAbout, MobileFeatured, MobileExperience, MobileTestimonials, MobileContact } from "./components/home/Mobile";
+import { setupOpening } from "./animations/opening";
+import { setupCircleReveal } from "./animations/circleReveal";
+import "./styles/figma-home.css";
 
-gsap.registerPlugin(ScrollTrigger);
+const colors = ["#0D49CD", "#0B3EB1", "#C5D4F8", "#E9B950", "#D96C43"];
+const rings = [[380,"#F4F3EB"],[322,"#082365"],[275,"#A7BBEB"],[235,"#D96C43"],[184.5,"#0D49CD"],[145,"#E9B950"],[101,"#1E2229"]] as const;
 
-const colors = ["#F4F3EB", "#082365", "#A7BBEB", "#D96C43", "#0D49CD", "#E9B950", "#1E2229"];
-const projects = [
-  ["01", "Family Package", "Healthcare · Long Châu", "blue"],
-  ["02", "Payment Hub", "Fintech · FRT Retail", "sand"],
-  ["03", "Sacombank SBR", "Banking · Digital product", "navy"],
-  ["04", "CGV Cinemas", "Entertainment · Experience", "coral"],
-  ["05", "LTD Studio", "Digital product · Studio", "lavender"],
-];
+function Frame({ height, children, className = "" }: { height?: number; children: ReactNode; className?: string }) {
+  return <div className={"design-frame " + className} style={height ? {height:"calc(" + height + " * var(--u))"} : undefined}>{children}</div>;
+}
 
-function Header({ progress, complete, headerRef }: { progress: number; complete: boolean; headerRef: React.RefObject<HTMLElement | null> }) {
-  return <header className="site-header" ref={headerRef}>
-    <a className="header-brand" href="#top"><span className="brand-mark">DP<span>©</span></span><span className="brand-name">DUYPHAM<br/>PORTFOLIO</span></a>
-    <nav className="header-nav"><a href="#work"><small>01</small> WORK</a><a href="#about"><small>02</small> ABOUT</a><a href="#contact"><small>03</small> CONTACT</a></nav>
-    <div className="header-loader">
-      {complete ? <span className="loader-complete">SCROLL TO EXPLORE ↘</span> : <><span className="loader-percent">{Math.round(progress)}<small>%</small></span><span className="loader-bars">{["#0D49CD","#0B3EB1","#C5D4F8","#E9B950","#D96C43"].map(c => <i key={c} style={{background:c,transform:"scaleX("+(progress/100)+")"}} />)}</span></>}
+function Header({ notify }: { notify: (message: string) => void }) {
+  return <header className="topbar" data-node-id="7:16">
+    <a className="brand" href="#top" aria-label="Home">DUYPham PORTFLIO ツ</a>
+    <a className="nav-work" href="#work"><span className="nav-index">01</span><span className="nav-name">WORK</span></a>
+    <button className="nav-gallery" onClick={() => notify("Gallery is not published yet.")}><span className="nav-index">02</span><span className="nav-name">Gallery</span></button>
+    <a className="nav-contact" href="#contact"><span className="nav-index">03</span><span className="nav-name">Contact</span></a>
+    <div className="location">
+      <div className="location-copy"><span className="nav-name">base on hochiminh city</span><small>GMT +7</small></div>
+      <div className="loading-bands" aria-hidden="true">{colors.map(color => <i key={color} style={{backgroundColor:color}}/>)}</div>
     </div>
   </header>;
 }
 
-export default function App() {
-  const [progress, setProgress] = useState(0);
-  const [complete, setComplete] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
+function OpeningLoader() {
+  return <div className="opening-loader" role="progressbar" aria-label="Portfolio opening animation" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+    <div className="opening-pattern" aria-hidden="true"/>
+    <div className="opening-field">
+      <div className="opening-wordmark">DUYPham<br/>PORTFLIO ツ</div>
+      <div className="opening-number">0%</div>
+    </div>
+  </div>;
+}
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setProgress(100); return; }
-    const start = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const value = Math.min(100, (now - start) / 5300 * 100);
-      setProgress(value);
-      if (value < 100) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  useEffect(() => {
-    if (progress < 100 || complete) return;
-    const header = headerRef.current, overlay = overlayRef.current;
-    if (!header || !overlay) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set([header, overlay], {clearProps:"all"}); setComplete(true); return;
-    }
-    const tl = gsap.timeline({onComplete:() => {setComplete(true); gsap.set(overlay,{display:"none"});}});
-    tl.to(header,{y:0,duration:.72,ease:"power3.inOut"})
-      .to(overlay,{scaleY:0,transformOrigin:"top center",duration:.64,ease:"power2.inOut"},"-=.08")
-      .add(() => {
-        gsap.fromTo(heroRef.current?.querySelectorAll(".hero-reveal") || [],{y:42,autoAlpha:0,clipPath:"inset(0 0 100% 0)"},{y:0,autoAlpha:1,clipPath:"inset(0 0 0% 0)",duration:.82,stagger:.1,ease:"power3.out"});
-        gsap.fromTo(".hero-art",{y:72,autoAlpha:0,scale:.96},{y:0,autoAlpha:1,scale:1,duration:.9,ease:"power3.out"});
-        gsap.fromTo(".hero-color-bands span",{scaleX:0},{scaleX:1,duration:.72,stagger:.07,transformOrigin:"left center",ease:"power2.out"});
-      });
-    return () => {tl.kill();};
-  }, [progress, complete]);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({lerp:.085,smoothWheel:true});
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time:number) => lenis.raf(time*1000);
-    gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".circle-layer",{scale:.02},{scale:15,ease:"none",stagger:{each:.045,from:"start"},scrollTrigger:{trigger:".circle-transition",start:"top top",end:"bottom bottom",scrub:1.1}});
-      gsap.fromTo(".feature-inner",{y:90,autoAlpha:0},{y:0,autoAlpha:1,ease:"none",scrollTrigger:{trigger:".circle-transition",start:"65% bottom",end:"bottom bottom",scrub:1}});
-      gsap.fromTo(".project-card",{y:54,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".project-grid",start:"top 78%"}});
-    });
-    return () => {ctx.revert();gsap.ticker.remove(tick);lenis.destroy();};
-  }, []);
-
+function Story({ about, work, mobile }: { about: ReactNode; work: ReactNode; mobile: boolean }) {
+  const story = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!story.current) return;
+    return setupCircleReveal(story.current);
+  }, [mobile]);
   return <>
-    <Header progress={progress} complete={complete} headerRef={headerRef}/>
-    <div className="loading-overlay" ref={overlayRef} aria-hidden="true"><div className="flower-pattern"/><div className="loading-wordmark" style={{opacity:progress/100}}><span>DUYPHAM</span><span>PORTFOLIO <b>©</b></span></div><div className="loading-counter">{Math.round(progress)}<sup>%</sup></div></div>
-    <main id="top">
-      <section className="hero-section" ref={heroRef}>
-        <div className="hero-meta hero-reveal"><span>PRODUCT DESIGNER</span><span>BASED IN VIETNAM · WORKING WORLDWIDE</span></div>
-        <div className="hero-main"><div className="hero-copy"><p className="hero-kicker hero-reveal">INDEPENDENT DESIGN PRACTICE <span>— 2026</span></p><h1 className="hero-title hero-reveal">Designing with<br/><em>clarity & character.</em></h1><p className="hero-description hero-reveal">I turn complex problems into thoughtful digital experiences through strategy, systems and craft.</p><a className="hero-link hero-reveal" href="#work">EXPLORE SELECTED WORK <span>↘</span></a></div>
-          <div className="hero-art"><div className="art-index">(01)</div><div className="art-circle art-circle-one"/><div className="art-circle art-circle-two"/><div className="art-square"/><div className="art-caption">FORM FOLLOWS<br/>FEELING — DP©</div><div className="art-cross">✳</div></div></div>
-        <div className="hero-bottomline hero-reveal"><span>SCROLL TO EXPLORE</span><span>01 / 04 <b>↓</b></span></div><div className="hero-color-bands">{colors.slice(1).map(c=><span key={c} style={{background:c}}/>)}</div>
-      </section>
-      <section className="about-section" id="about"><div className="section-index"><span>(02)</span><span>ABOUT THE PRACTICE</span></div><div className="about-layout"><h2>Good design makes<br/><em>the complex feel clear.</em></h2><div className="about-copy"><p className="about-lead">I’m Duy — a product designer focused on making digital products more useful, intuitive and human.</p><p>From understanding a problem to shaping a design system, I bring structure and curiosity to every stage of the process.</p><a href="#contact" className="text-link">A LITTLE MORE ABOUT ME <span>↗</span></a></div></div><div className="about-stamp">THINK<br/>CLEAR.<br/><span>MAKE<br/>MATTER.</span></div></section>
-      <section className="circle-transition"><div className="transition-sticky"><div className="transition-note"><span>(02 → 03)</span><span>FROM THINKING TO MAKING</span></div><div className="circle-stack">{colors.map((c,i)=><span className="circle-layer" key={c} style={{background:c,zIndex:i+1}}/>)}</div><div className="transition-label">KEEP SCROLLING <span>↓</span></div><div className="feature-inner"><p>(03) — SELECTED PROJECTS</p><h2>FEATURED<br/><em>WORKS©</em></h2><span>STRATEGY / EXPERIENCE / DIGITAL CRAFT</span></div></div></section>
-      <section className="work-section" id="work"><div className="work-heading"><div><span>(03)</span><p>SELECTED PROJECTS</p></div><h2>FEATURED WORKS<sup>©</sup></h2></div><div className="project-grid">{projects.map(p=><a className={"project-card project-"+p[3]} href="#contact" key={p[0]}><div className="project-visual"><span className="project-number">({p[0]})</span><span className="project-visual-mark">{p[0]}</span><span className="project-visual-caption">SELECTED CASE STUDY · DP©</span></div><div className="project-info"><div><h3>{p[1]}</h3><p>{p[2]}</p></div><span className="project-arrow">↗</span></div></a>)}</div></section>
-      <section className="contact-section" id="contact"><div className="section-index"><span>(04)</span><span>HAVE A GOOD ONE IN MIND?</span></div><h2>Let’s make<br/><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@duypham.design">SAY HELLO <span>↗</span></a><footer><span>DUYPHAM PORTFOLIO © 2026</span><span>DESIGNED WITH INTENTION.</span><a href="#top">BACK TO TOP ↑</a></footer></section>
-    </main>
+    <div className="scroll-story" ref={story} aria-label="About and Featured Works transition">
+      <div className="about-base">{about}</div>
+      <div className="story-pin" aria-hidden="true" inert>
+        <div className="about-preview">{about}</div>
+        <svg className="circle-rings" preserveAspectRatio="none" aria-hidden="true"><g>{rings.map(([radius, color]) => <circle key={color} r={radius} fill={color}/>)}</g></svg>
+        <div className="work-reveal"><div className="work-reveal-content">{work}</div></div>
+      </div>
+      <div className="story-spacer" aria-hidden="true"/>
+    </div>
+    <section className="actual-work" id="work" aria-label="Featured Works">{work}</section>
   </>;
+}
+
+function useMobile() {
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 900px)").matches);
+  useLayoutEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const update = () => setMobile(mq.matches);
+    mq.addEventListener("change", update);
+    update();
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return mobile;
+}
+
+export default function App() {
+  const mobile = useMobile();
+  const shell = useRef<HTMLDivElement>(null);
+  const hasOpened = useRef(false);
+  const [notice, setNotice] = useState("");
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    const resize = () => {
+      const width = document.documentElement.clientWidth;
+      root.style.setProperty("--u", (mobile ? Math.min(width, 540) / 390 : width / 1440) + "px");
+    };
+    resize();
+    window.addEventListener("resize", resize, {passive:true});
+    return () => window.removeEventListener("resize", resize);
+  }, [mobile]);
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    if (hasOpened.current) {
+      root.querySelector<HTMLElement>(".opening-loader")?.setAttribute("hidden","");
+      return;
+    }
+    return setupOpening(root, mobile, () => { hasOpened.current = true; });
+  }, [mobile]);
+
+  // Keep Home interactions functional without inventing unpublished page URLs or private contact details.
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    const cleanups: Array<() => void> = [];
+    const assign = (node: HTMLElement, action: () => void) => {
+      if (node.closest(".story-pin") || node.closest("header") || node.dataset.homeAction) return;
+      node.dataset.homeAction = "true";
+      node.setAttribute("role","button"); node.tabIndex = 0;
+      const click = (event: Event) => { event.preventDefault(); action(); };
+      const key = (event: KeyboardEvent) => { if (event.key === "Enter" || event.key === " ") click(event); };
+      node.addEventListener("click",click); node.addEventListener("keydown",key);
+      cleanups.push(() => { node.removeEventListener("click",click); node.removeEventListener("keydown",key); delete node.dataset.homeAction; node.removeAttribute("role"); node.removeAttribute("tabindex"); });
+    };
+    for (const p of root.querySelectorAll<HTMLElement>("p")) {
+      const text = p.textContent?.trim().toUpperCase();
+      if (!p.parentElement || p.closest(".story-pin")) continue;
+      if (text === "SEE ALL WORK") assign(p.parentElement, () => { 
+        const first = root.querySelector<HTMLElement>(".actual-work [data-node-id='129:1208']") || root.querySelector<HTMLElement>(".actual-work [data-node-id='I135:524;135:486']");
+        (first || document.getElementById("work"))?.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      else if (text === "GET IN TOUCH") assign(p.parentElement, () => {
+        if (p.closest("#contact")) setNotice("Contact links will be connected when the Contact page is ready.");
+        else document.getElementById("contact")?.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      else if (text === "BACK TO TOP") assign(p.parentElement, () => window.scrollTo({top:0,behavior:"smooth"}));
+      else if (p.closest("#contact") && text === "WORK") assign(p.parentElement, () => document.getElementById("work")?.scrollIntoView({behavior:"smooth"}));
+      else if (p.closest("#contact") && text === "GALLERY") assign(p.parentElement, () => setNotice("Gallery is not published yet."));
+    }
+    return () => cleanups.forEach(fn=>fn());
+  }, [mobile]);
+  useLayoutEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(""), 3500);
+    return () => window.clearTimeout(t);
+  }, [notice]);
+  const about = mobile ? <Frame><MobileAbout/></Frame> : <Frame height={1006}><About/></Frame>;
+  const work = mobile ? <Frame><MobileFeatured/></Frame> : <Frame height={1718}><Featured/></Frame>;
+  return <div ref={shell} className={"home-shell " + (mobile ? "is-mobile" : "is-desktop")} id="top">
+    <OpeningLoader/>
+    <Header notify={setNotice}/>
+    <main>
+      <section className="hero-section" aria-label="Home">
+        {mobile ? <Frame><MobileHero/></Frame> : <Frame height={744}><Hero/></Frame>}
+      </section>
+      <Story about={about} work={work} mobile={mobile}/>
+      <section aria-label="Experience">{mobile ? <Frame><MobileExperience/></Frame> : <Frame height={1103}><Experience/></Frame>}</section>
+      <section aria-label="Testimonials">{mobile ? <Frame><MobileTestimonials/></Frame> : <Frame height={1183}><Testimonials/></Frame>}</section>
+      <section id="contact" aria-label="Contact">{mobile ? <Frame><MobileContact/></Frame> : <Frame height={1010}><Contact/></Frame>}</section>
+    </main>
+    {notice && <div className="preview-notice" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss">×</button></div>}
+  </div>;
 }
