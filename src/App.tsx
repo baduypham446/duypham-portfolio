@@ -9,7 +9,6 @@ import Contact from "./components/home/Contact";
 import { MobileHero, MobileAbout, MobileFeatured, MobileExperience, MobileTestimonials, MobileContact } from "./components/home/Mobile";
 import { setupOpening } from "./animations/opening";
 import { setupCircleReveal } from "./animations/circleReveal";
-import { setupMotion } from "./animations/motion";
 import "./styles/figma-home.css";
 import "./styles/motion.css";
 
@@ -81,25 +80,18 @@ export default function App() {
   const hasOpened = useRef(false);
   const [notice, setNotice] = useState("");
 
+  // Scale the Figma artboard proportionally by width only. Never compress its height to fit a viewport.
   useLayoutEffect(() => {
     const root = shell.current;
     if (!root) return;
     const resize = () => {
       const width = document.documentElement.clientWidth;
       const unit = mobile ? Math.min(width, 540) / 390 : width / 1440;
-      const headerBase = mobile ? 116 : 72;
-      const heroBase = mobile ? 788 : 744;
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
       root.style.setProperty("--u", unit + "px");
-      root.style.setProperty("--hero-fit-y", String(Math.max(0.55, Math.min(1.45, (viewportHeight - headerBase * unit) / (heroBase * unit)))));
     };
     resize();
     window.addEventListener("resize", resize, {passive:true});
-    window.visualViewport?.addEventListener("resize", resize, {passive:true});
-    return () => {
-      window.removeEventListener("resize", resize);
-      window.visualViewport?.removeEventListener("resize", resize);
-    };
+    return () => window.removeEventListener("resize", resize);
   }, [mobile]);
 
   useLayoutEffect(() => {
@@ -110,12 +102,6 @@ export default function App() {
       return;
     }
     return setupOpening(root, mobile, () => { hasOpened.current = true; });
-  }, [mobile]);
-
-  useLayoutEffect(() => {
-    const root = shell.current;
-    if (!root) return;
-    return setupMotion(root, mobile);
   }, [mobile]);
 
   // Keep Home interactions functional without inventing unpublished page URLs or private contact details.
