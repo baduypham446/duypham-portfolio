@@ -51,10 +51,17 @@
 .home-shell [data-node-id="129:1226"]{position:absolute;left:calc(32 * var(--u));top:calc(353 * var(--u));width:calc(1377 * var(--u));height:calc(433 * var(--u));gap:calc(40 * var(--u));justify-content:flex-start}
 .home-shell [data-node-id="95:979"]{font-family:var(--font);font-size:calc(72 * var(--u));font-weight:600;line-height:1.1;letter-spacing:0;width:calc(1377 * var(--u));height:calc(316 * var(--u))}
 .home-shell [data-node-id="95:979"]>span{font:inherit;letter-spacing:inherit}
-.home-shell :is([data-node-id="95:979"],[data-node-id="135:189"]){color:white;text-shadow:none;--manifesto-fade:35.6%;--manifesto-dim:.1}
-@supports (background-clip:text){
-.home-shell :is([data-node-id="95:979"],[data-node-id="135:189"]){background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,var(--manifesto-dim)) var(--manifesto-fade),rgba(255,255,255,var(--manifesto-dim)) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.home-shell [data-node-id="95:979"]>span{color:transparent;-webkit-text-fill-color:transparent}
+/* V4.2 sequential paint, preserving original line wrapping and glyph metrics. */
+.home-shell :is([data-node-id="95:979"],[data-node-id="135:189"]){color:white;text-shadow:none}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.home-shell .sequential-manifesto{
+ background-color:rgba(255,255,255,.1);
+ background-repeat:no-repeat;
+ background-origin:border-box;
+ background-clip:text;-webkit-background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+}
+.home-shell .sequential-manifesto>span{color:transparent;-webkit-text-fill-color:transparent}
 }
 .home-shell [data-node-id="135:189"]{font-size:calc(33 * var(--u));font-weight:600;line-height:1.08;letter-spacing:0}
 /* Preserve Figma section bounds and background layer order. */
@@ -120,12 +127,13 @@
 }
 .project-view:active{background:#0A389F}
 .project-view:focus-visible{outline:2px solid white;outline-offset:3px}
-.editorial-enter{animation:editorial-reveal 650ms cubic-bezier(.2,.7,.2,1) var(--enter-delay,0ms) both}
-@keyframes editorial-reveal{from{opacity:.35;translate:0 14px}to{opacity:1;translate:0 0}}
+.editorial-pending{opacity:.1;translate:0 14px}
+.editorial-enter{animation:editorial-reveal 1200ms cubic-bezier(.215,.61,.355,1) var(--enter-delay,0ms) backwards}
+@keyframes editorial-reveal{from{opacity:.1;translate:0 14px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){
 .home-shell .story-pin,.home-shell .story-spacer{display:none!important}
-.home-shell :is([data-node-id="95:979"],[data-node-id="135:189"],[data-node-id="95:979"]>span){background:none;color:white;-webkit-text-fill-color:white}
+.home-shell :is([data-node-id="95:979"],[data-node-id="135:189"],[data-node-id="95:979"]>span){background:none!important;color:white!important;-webkit-text-fill-color:white!important}
 .home-shell *,.home-shell *::before,.home-shell *::after{animation:none!important;transition:none!important}
 .motion-project-image img{transform:none!important}
-.editorial-enter{opacity:1!important;translate:none!important}
+:is(.editorial-enter,.editorial-pending){opacity:1!important;translate:none!important}
 }
