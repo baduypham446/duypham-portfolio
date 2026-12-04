@@ -4,7 +4,6 @@ const ACTION = 'a[href],button:not([disabled]),[role="button"],[data-home-action
 const NATIVE = 'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[data-native-cursor]';
 
 export function setupCursor(root: HTMLElement): () => void {
-  const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const html = document.documentElement;
   const marker = document.createElement("div");
   marker.className = "portfolio-dot";
@@ -23,7 +22,7 @@ export function setupCursor(root: HTMLElement): () => void {
     deactivate();
   }
   function update(target?: Element | null) {
-    if (!media.matches || !inside || document.hidden || root.classList.contains("is-opening")
+    if (!inside || document.hidden
       || x < 0 || y < 0 || x >= html.clientWidth || y >= html.clientHeight) {
       deactivate();
       return;
@@ -49,9 +48,9 @@ export function setupCursor(root: HTMLElement): () => void {
   }
   function up() { marker.classList.remove("is-pressed"); }
   const refresh = () => update();
-  const observer = new MutationObserver(refresh);
-  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+  // Trust the actual pointer event, not the device’s primary pointer media query.
   window.addEventListener("pointermove", move, { passive: true });
+  window.addEventListener("pointerover", move, { passive: true });
   window.addEventListener("pointerdown", down, { passive: true });
   window.addEventListener("pointerup", up, { passive: true });
   window.addEventListener("pointercancel", clear);
@@ -60,10 +59,9 @@ export function setupCursor(root: HTMLElement): () => void {
   window.addEventListener("resize", refresh, { passive: true });
   html.addEventListener("pointerleave", clear);
   document.addEventListener("visibilitychange", clear);
-  media.addEventListener("change", clear);
   return () => {
-    observer.disconnect();
     window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerover", move);
     window.removeEventListener("pointerdown", down);
     window.removeEventListener("pointerup", up);
     window.removeEventListener("pointercancel", clear);
@@ -72,7 +70,6 @@ export function setupCursor(root: HTMLElement): () => void {
     window.removeEventListener("resize", refresh);
     html.removeEventListener("pointerleave", clear);
     document.removeEventListener("visibilitychange", clear);
-    media.removeEventListener("change", clear);
     clear();
     marker.remove();
   };
