@@ -39,7 +39,6 @@ const imgLayer17 = import.meta.env.BASE_URL + "assets/768aa.svg";
 const imgLayer18 = import.meta.env.BASE_URL + "assets/d3ea1.svg";
 const imgLayer19 = import.meta.env.BASE_URL + "assets/64c52.svg";
 const imgLayer20 = import.meta.env.BASE_URL + "assets/4d5b0.svg";
-const imgArrowNorthEast1 = import.meta.env.BASE_URL + "assets/6a52d.svg";
 const imgLayer21 = import.meta.env.BASE_URL + "assets/517b3.svg";
 const imgLayer22 = import.meta.env.BASE_URL + "assets/43e70.svg";
 const imgLayer23 = import.meta.env.BASE_URL + "assets/b5ac3.svg";
@@ -803,7 +802,7 @@ export function MobileContact(){ return <>
             GET IN TOUCH
           </p>
           <div className="fg4 fg29 fg357" data-node-id="135:406" data-name="Arrow / north east">
-            <img alt="" className="fg6 fg49 fg16 fg17 fg5" src={imgArrowNorthEast1} />
+            <img alt="" className="fg6 fg49 fg16 fg17 fg5" src={import.meta.env.BASE_URL + "assets/contact-arrow-mobile-current.svg"} />
           </div>
         </div>
         <div className="fg0 fg1 fg2 fg3 fg4 fg29 fg328" data-node-id="135:408" data-name="Workspace">
@@ -867,9 +866,9 @@ export function MobileContact(){ return <>
               WORk
             </p>
           </div>
-          <div className="fg36 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:442" data-name="Link / Gallery">
+          <div className="fg36 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:442" data-name="Link / About">
             <p className="fg25 fg96 fg97 fg114 fg4 fg29 fg412 fg31 fg320 fg414" data-node-id="135:443">
-              Gallery
+              ABOUT
             </p>
           </div>
         </div>

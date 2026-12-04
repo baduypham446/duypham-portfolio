@@ -1,6 +1,5 @@
 // Figma source: 104:412. Generated geometry adapted to project CSS.
 const imgReplaceWithImageImageFill = import.meta.env.BASE_URL + "assets/37227.png";
-const imgArrowNorthEast = import.meta.env.BASE_URL + "assets/67ec8.svg";
 const imgLayer1 = import.meta.env.BASE_URL + "assets/33707.svg";
 const imgLayer2 = import.meta.env.BASE_URL + "assets/58edc.svg";
 const imgLayer3 = import.meta.env.BASE_URL + "assets/91734.svg";
@@ -93,7 +92,7 @@ export default function Component04ContactAndFooterClosingPoster() {
                 GET IN TOUCH
               </p>
               <div className="fg4 fg29 fg148" data-node-id="109:843" data-name="Arrow / north-east">
-                <img alt="" className="fg6 fg49 fg16 fg17 fg5" src={imgArrowNorthEast} />
+                <img alt="" className="fg6 fg49 fg16 fg17 fg5" src={import.meta.env.BASE_URL + "assets/contact-arrow-desktop-current.svg"} />
               </div>
             </div>
           </div>
@@ -162,7 +161,7 @@ export default function Component04ContactAndFooterClosingPoster() {
         </div>
         <div className="fg36 fg0 fg1 fg2 fg3 fg103 fg22 fg23 fg4 fg29 fg297" data-node-id="109:982">
           <p className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:984">
-            Gallery
+            ABOUT
           </p>
         </div>
         <div className="fg58 fg0 fg1 fg257 fg118 fg22 fg23 fg4 fg29 fg297" data-node-id="109:992">

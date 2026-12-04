@@ -14,6 +14,7 @@ import "./styles/motion.css";
 import { setupMotion } from "./animations/motion";
 import { setupCursor } from "./animations/cursor";
 import "./styles/cursor.css";
+import "./styles/home-figma-colors.css";
 
 const colors = ["#0D49CD", "#0B3EB1", "#C5D4F8", "#E9B950", "#D96C43"];
 const rings = [[380,"#F4F3EB"],[322,"#082365"],[275,"#A7BBEB"],[235,"#D96C43"],[184.5,"#0D49CD"],[145,"#E9B950"],[101,"#1E2229"]] as const;
@@ -26,7 +27,7 @@ function Header({ notify }: { notify: (message: string) => void }) {
   return <header className="topbar" data-node-id="7:16">
     <a className="brand" href="#top" aria-label="Home">DUYPham PORTFLIO ツ</a>
     <a className="nav-work" href="#work"><span className="nav-index">01</span><span className="nav-name">WORK</span></a>
-    <button className="nav-gallery" onClick={() => notify("Gallery is not published yet.")}><span className="nav-index">02</span><span className="nav-name">Gallery</span></button>
+    <button className="nav-gallery" onClick={() => notify("About is not published yet.")}><span className="nav-index">02</span><span className="nav-name">ABOUT</span></button>
     <a className="nav-contact" href="#contact"><span className="nav-index">03</span><span className="nav-name">Contact</span></a>
     <div className="location">
       <div className="location-copy"><span className="nav-name">base on hochiminh city</span><small>GMT +7</small></div>
@@ -146,7 +147,7 @@ export default function App() {
       });
       else if (text === "BACK TO TOP") assign(p.parentElement, () => window.scrollTo({top:0,behavior:"smooth"}));
       else if (p.closest("#contact") && text === "WORK") assign(p.parentElement, () => document.getElementById("work")?.scrollIntoView({behavior:"smooth"}));
-      else if (p.closest("#contact") && text === "GALLERY") assign(p.parentElement, () => setNotice("Gallery is not published yet."));
+      else if (p.closest("#contact") && text === "ABOUT") assign(p.parentElement, () => setNotice("About is not published yet."));
     }
     return () => cleanups.forEach(fn=>fn());
   }, [mobile]);

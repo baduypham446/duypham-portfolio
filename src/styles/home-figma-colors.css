@@ -1,0 +1,12 @@
+/* Home — Figma color and navigation sync, 2026-12-04.
+ * Source: Home 109:1012 and Mobile - Home 135:126.
+ * Intentionally scoped to individual changed layers; motion and existing palette unchanged.
+ */
+.home-shell :is([data-node-id="109:842"],[data-node-id="109:978"],[data-node-id="109:981"],[data-node-id="135:405"],[data-node-id="135:438"],[data-node-id="135:441"]){color:#ffffff}
+.home-shell :is([data-node-id="95:1387"],[data-node-id="I109:445;104:138"],[data-node-id="109:446"],[data-node-id="I135:549;135:501"],[data-node-id="I135:565;135:501"],[data-node-id="I135:581;135:501"],[data-node-id="I135:597;135:491"],[data-node-id="I135:597;135:493"],[data-node-id="I135:597;135:501"],[data-node-id="I135:667;135:507"],[data-node-id="I135:667;135:511"],[data-node-id="129:1467"]){background-color:#a7bbeb}
+.home-shell :is([data-node-id="I135:613;135:517"],[data-node-id="I135:631;135:517"],[data-node-id="I135:649;135:517"],[data-node-id="I135:667;135:517"],[data-node-id="I135:685;135:517"]){color:#1e2229}
+/* Current mobile Home has a full-width brand row. Keep the approved loader bands during opening. */
+.home-shell.is-mobile:not(.is-opening) .topbar .brand,
+.home-shell.is-mobile.header-landed .topbar .brand{grid-column:1/4}
+.home-shell.is-mobile:not(.is-opening) .topbar>.location,
+.home-shell.is-mobile.header-landed .topbar>.location{display:none}
