@@ -165,13 +165,13 @@ export default function Component04ContactAndFooterClosingPoster() {
           </p>
         </div>
         <div className="fg58 fg0 fg1 fg257 fg118 fg22 fg23 fg4 fg29 fg297" data-node-id="109:992">
-          <p className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:1029">{`Linkedin `}</p>
+          <a className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:1029" href="https://www.linkedin.com/in/ph%E1%BA%A1mb%C3%A1duy2511/" target="_blank" rel="noopener noreferrer">{`Linkedin `}</a>
           <div className="fg4 fg29 fg298" data-node-id="109:1030">
             <img alt="" className="fg6 fg49 fg16 fg17 fg5" src={imgEllipse21} />
           </div>
-          <p className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:1027">
+          <a className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:1027" href="https://www.behance.net/bduy2503" target="_blank" rel="noopener noreferrer">
             Behance
-          </p>
+          </a>
         </div>
         <div className="fg36 fg0 fg1 fg144 fg2 fg3 fg103 fg146 fg22 fg23 fg4" data-node-id="109:985">
           <p className="fg25 fg26 fg27 fg33 fg4 fg29 fg216 fg31 fg32" data-node-id="109:987">

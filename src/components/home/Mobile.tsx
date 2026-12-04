@@ -873,16 +873,16 @@ export function MobileContact(){ return <>
           </div>
         </div>
         <div className="fg0 fg1 fg118 fg4 fg29 fg317" data-node-id="135:444" data-name="Social links">
-          <div className="fg58 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:445" data-name="Link / Linkedin">
+          <a className="fg58 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:445" data-name="Link / Linkedin" href="https://www.linkedin.com/in/ph%E1%BA%A1mb%C3%A1duy2511/" target="_blank" rel="noopener noreferrer">
             <p className="fg25 fg96 fg97 fg114 fg4 fg29 fg412 fg31 fg320 fg414" data-node-id="135:446">
               Linkedin
             </p>
-          </div>
-          <div className="fg58 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:447" data-name="Link / Behance">
+          </a>
+          <a className="fg58 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg413" data-node-id="135:447" data-name="Link / Behance" href="https://www.behance.net/bduy2503" target="_blank" rel="noopener noreferrer">
             <p className="fg25 fg96 fg97 fg114 fg4 fg29 fg412 fg31 fg320 fg414" data-node-id="135:448">
               Behance
             </p>
-          </div>
+          </a>
         </div>
         <div className="fg36 fg0 fg1 fg2 fg171 fg3 fg103 fg278 fg4 fg29 fg317" data-node-id="135:449" data-name="Link / Back to top">
           <p className="fg25 fg96 fg97 fg114 fg4 fg29 fg412 fg31 fg320 fg328" data-node-id="135:450">

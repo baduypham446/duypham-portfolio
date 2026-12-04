@@ -10,3 +10,10 @@
 .home-shell.is-mobile.header-landed .topbar .brand{grid-column:1/4}
 .home-shell.is-mobile:not(.is-opening) .topbar>.location,
 .home-shell.is-mobile.header-landed .topbar>.location{display:none}
+
+/* Footer external links: preserve Figma geometry and use existing 10% hover language. */
+.home-shell a:is([data-node-id="109:1029"],[data-node-id="109:1027"],[data-node-id="135:445"],[data-node-id="135:447"]){cursor:pointer;transition:filter 180ms ease,box-shadow 180ms ease}
+@media(hover:hover) and (pointer:fine){
+.home-shell a:is([data-node-id="109:1029"],[data-node-id="109:1027"]):hover{filter:brightness(.9)}
+.home-shell a:is([data-node-id="135:445"],[data-node-id="135:447"]):hover{box-shadow:inset 0 0 0 1000px rgba(0,0,0,.1)}
+}
