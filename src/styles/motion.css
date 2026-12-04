@@ -274,3 +274,12 @@
 .home-shell [data-node-id="109:428"]{gap:calc(24 * var(--u))}
 .home-shell [data-node-id="109:430"]{width:calc(443 * var(--u));height:calc(295 * var(--u));flex:none}
 .home-shell [data-node-id="135:353"]{height:calc(2228.92 * var(--u));gap:calc(16 * var(--u))}
+
+/* Featured Works — Figma spacing update 2026-12-04. Both the actual and circle-preview copies share these exact bounds. */
+.home-shell.is-desktop [data-node-id="129:1208"]{width:100%;height:calc(1008 * var(--u));gap:calc(24 * var(--u));}
+.home-shell.is-desktop :is([data-node-id="125:1109"],[data-node-id="95:1195"]){width:100%;height:calc(492 * var(--u));gap:calc(24 * var(--u));}
+.home-shell.is-desktop [data-node-id="125:1110"]{width:calc(909.33 * var(--u));height:calc(492 * var(--u));flex:none;min-width:0;}
+.home-shell.is-desktop [data-node-id="125:1118"]{width:calc(442.67 * var(--u));height:calc(492 * var(--u));flex:none;min-width:0;}
+.home-shell.is-desktop :is([data-node-id="95:1200"],[data-node-id="125:1126"],[data-node-id="95:1196"]){flex:1 1 0;min-width:0;height:calc(492 * var(--u));}
+.home-shell.is-desktop :is([data-node-id="125:1111"],[data-node-id="125:1119"],[data-node-id="95:1201"],[data-node-id="125:1127"],[data-node-id="95:1197"]){height:calc(395 * var(--u));width:100%;}
+.home-shell.is-desktop :is([data-node-id="125:1112"],[data-node-id="125:1120"],[data-node-id="110:1044"],[data-node-id="174:985"],[data-node-id="174:994"]){height:calc(97 * var(--u));width:100%;padding:calc(20 * var(--u)) calc(32 * var(--u));gap:calc(8 * var(--u));}
