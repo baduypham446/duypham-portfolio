@@ -1,0 +1,32 @@
+/* Minimal Dot, enlarged 10% from the approved demo (16px -> 17.6px viewport).
+   Visible dot diameter: 17.6 * 16 / 36 = 7.82px. No distortion or content filters. */
+.portfolio-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 17.6px;
+  height: 17.6px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 2147483646;
+  visibility: hidden;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+.portfolio-dot > span {
+  display: block;
+  width: 44.444444%;
+  height: 44.444444%;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 160ms cubic-bezier(.2,.7,.2,1);
+  transform-origin: center;
+}
+.portfolio-dot.is-action > span { transform: scale(1.25); }
+.portfolio-dot.is-pressed > span { transform: scale(.8); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.portfolio-dot-active .home-shell,
+  html.portfolio-dot-active .home-shell * { cursor: none !important; }
+  html.portfolio-dot-active .portfolio-dot { visibility: visible; opacity: 1; }
+}

@@ -12,6 +12,8 @@ import { setupCircleReveal } from "./animations/circleReveal";
 import "./styles/figma-home.css";
 import "./styles/motion.css";
 import { setupMotion } from "./animations/motion";
+import { setupCursor } from "./animations/cursor";
+import "./styles/cursor.css";
 
 const colors = ["#0D49CD", "#0B3EB1", "#C5D4F8", "#E9B950", "#D96C43"];
 const rings = [[380,"#F4F3EB"],[322,"#082365"],[275,"#A7BBEB"],[235,"#D96C43"],[184.5,"#0D49CD"],[145,"#E9B950"],[101,"#1E2229"]] as const;
@@ -110,6 +112,12 @@ export default function App() {
     if (!root) return;
     return setupMotion(root, mobile, setNotice);
   }, [mobile]);
+
+  useLayoutEffect(() => {
+    const root = shell.current;
+    if (!root) return;
+    return setupCursor(root);
+  }, []);
 
   // Keep Home interactions functional without inventing unpublished page URLs or private contact details.
   useLayoutEffect(() => {
